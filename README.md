@@ -36,7 +36,7 @@ The main goal is to provide a **safe and supportive digital environment** for us
 | **Tailwind CSS** | Styling |
 | **Firebase Firestore** | Database |
 | **Firebase Auth** | Authentication |
-| **OpenAI API** | AI Chatbot |
+| **Groq API** | AI Chatbot |
 
 ---
 
