@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { db } from '../firebase/firebase';
+import { db, auth } from '../firebase/firebase';
 import { collection, addDoc, Timestamp } from 'firebase/firestore';
 import './ReportForm.css';
 
@@ -13,12 +13,25 @@ export default function ReportForm() {
       setAlert('Please fill all required fields.');
       return;
     }
+
+    const user = auth.currentUser;
+    if (!user) {
+      setAlert('Please login first.');
+      return;
+    }
+
     try {
-      await addDoc(collection(db, 'reports'), {
-        username,
-        message,
-        createdAt: Timestamp.now(),
-      });
+      await addDoc(
+        collection(db, 'reports'),
+        {
+          uid: user.uid,
+          email: user.email,
+          username,
+          message,
+          createdAt: Timestamp.now(),
+        }
+      );
+
       setAlert('Report submitted successfully!');
       setUsername('');
       setMessage('');
